@@ -1,5 +1,25 @@
 [
   {
+    "fetched_at": "2026-11-29T02:01:04.532528+00:00",
+    "category_id": "detention_arrest",
+    "category_label": "Arrests & detention",
+    "title": "Tear Gas, Firebombs in Tirana as Thousands Demand Albania's Rama Resign",
+    "url": "https://www.hngn.com/articles/273988/20261128/tear-gas-firebombs-tirana-thousands-demand-albanias-rama-resign.htm",
+    "seendate": "20261129T014600Z",
+    "domain": "hngn.com",
+    "language": "en",
+    "sourcecountry": "",
+    "tone": "",
+    "watchlist_country": "",
+    "relevance": "",
+    "relevance_reason": "",
+    "matched_term": "detained",
+    "context_match": "",
+    "scope_tags": "",
+    "country": "Albania",
+    "region": "Europe"
+  },
+  {
     "fetched_at": "2026-11-28T21:05:22.521097+00:00",
     "category_id": "physical_violence",
     "category_label": "Physical violence & killings",
