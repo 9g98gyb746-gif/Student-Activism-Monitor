@@ -270,6 +270,17 @@ skip:
     - boredpanda.com
     - yourtango.com
     - schonmagazine.com
+    # TV, theatre and film listings (added 1 Dec)
+    - screenrant.com
+    - whatsonstage.com
+    - mdtheatreguide.com
+    # Long-form essays and book reviews: a review can mention student
+    # protesters and arrests without being news (added 1 Dec).
+    - lrb.co.uk
+    # Government press-office site: education announcements, not repression.
+    # It was filling the partner-country box with South African press
+    # releases (added 1 Dec).
+    - sanews.gov.za
   # Web addresses matching any of these (case-insensitive regular expressions,
   # tested against the whole address) are skipped. Use this when only part of
   # a site is a problem: variety.com has real news but its film, TV and music
@@ -277,6 +288,9 @@ skip:
   # similar name (mvariety.com) is not caught.
   url_patterns:
     - "^https?://(www\\.)?variety\\.com/\\d{4}/(film|tv|music|legit|artisans|awards|gaming|lists|digital)/"
+    # LAist newsletter fragments ("UCLA buying more weapons") live under
+    # /brief/. The full article has its own address and is still recorded.
+    - "^https?://(www\\.)?laist\\.com/brief/"
   # Titles matching any of these (case-insensitive) are skipped.
   title_patterns:
     - "net worth$"
@@ -308,8 +322,11 @@ skip:
     - "^life & style"
     - "national book awards?"  # a novel's plot can mention arrests and protests
     - "grand theft auto"
-    - "\\bnew (benefit )?single\\b"   # music releases
+    - "(new|benefit|debut) single\\b"   # music releases
     - "history explained"
+    - "^workers struggles"     # "Workers Struggles: The Americas" (recurring column)
+    - "^morning open thread"   # recurring Daily Kos series
+    - "^[0-9]+ years since"    # anniversary essays, not new incidents
   # A title with fewer than min_title_words words AND fewer than
   # min_title_chars characters is treated as a generic page title
   # ("Albanian Daily News"). Long titles in scripts without spaces are kept.
@@ -598,9 +615,13 @@ scope_terms:
     - "sexual exploitation"
     - "sexual misconduct"
     - "gang rape"
+    - gangrape                 # one word: the usual spelling in Indian English
+    - gangraped
     - rape
     - raped
     - rapist
+    - molested
+    - molestation
     - "sexually assaulted"
     - "sexually abused"
     - "sexually harassed"
