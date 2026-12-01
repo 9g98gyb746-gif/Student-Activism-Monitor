@@ -211,6 +211,11 @@
   const THEME_MAX = 4;           // at most this many topics are shown (4 fits in one row on a wide screen)
   const BOX_MAX = 5;             // stories shown in each highlight box before "Show all"
   const BOX_DAYS = 30;           // the two highlight boxes look back this many days
+  // When are two headlines the same story? (see "Which rows are the same story?" below)
+  const GROUP_DAYS = 4;              // only merge stories seen within this many days of each other
+  const GROUP_MIN_SHARED = 3;        // ...sharing at least this many distinctive headline words
+  const GROUP_MIN_SHARE = 0.7;       // ...being this share of the shorter headline's distinctive words
+  const GROUP_MIN_SHARE_LONG = 0.5;  // ...and this share of the longer headline's
 
   let allRows = [];
   let visible = PAGE_SIZE;
@@ -265,9 +270,31 @@
   function regionOf(row) { return row.region || "Unclear"; }
   function tagsOf(row) { return (row.scope_tags || "").split(";").filter(Boolean); }
 
-  // Headlines that start the same way (after removing punctuation and a trailing
-  // " - Site name") are treated as the same story reported by several outlets.
+  /* ---- Which rows are the same story? ---- */
+  // Outlets rewrite wire headlines, so comparing the opening characters is not
+  // enough: "Hong Kong activist Joshua Wong hit with more jail time" and "Hong
+  // Kong democracy campaigner Joshua Wong handed another 10 years in jail" are
+  // one story. Two rows are treated as the same story when either
+  //   (a) their headlines start identically (the original rule, unchanged), or
+  //   (b) they were seen within GROUP_DAYS of each other AND share enough of
+  //       their distinctive words.
+  // Everyday words, and words that are common to this whole subject ("student",
+  // "protest", "police" ... see STOP and GROUP_STOP), are ignored, so they can
+  // never be the reason two stories are merged. A group's word list is fixed
+  // when the group is created and never grows, so a group cannot drift from one
+  // story to another by absorbing rows one at a time.
   const SUFFIX_RX = /\s[-|–—]\s[^-|–—]{2,45}$/;
+
+  // Function words. The topic cards below avoid these by reading only
+  // capitalised words; grouping reads every word, so they have to be listed.
+  const GROUP_STOP = new Set((
+    "the and for are was were has had have its his her hers out off per via " +
+    "who whom whose why how all any can cant could did does done dont get gets got let lets " +
+    "new now old one two three four five six seven eight nine ten set top yet you " +
+    "but not nor own way days man men woman women thing things part parts among " +
+    "tell tells told ask asks asked back least"
+  ).split(/\s+/));
+
   function storyKey(row) {
     let t = (row.title || "").toLowerCase();
     t = t.replace(SUFFIX_RX, "");
@@ -275,15 +302,63 @@
     return t.length >= 15 ? t.slice(0, 45) : null;
   }
 
+  // The words in a headline that could say which story it is. Numbers are left
+  // out ("9,000" and "10,000" are not evidence of anything).
+  function keyWords(title) {
+    const t = (title || "").replace(SUFFIX_RX, "");
+    const out = new Set();
+    for (const w of t.match(/[\p{L}\p{N}]{3,}/gu) || []) {
+      const lw = w.toLowerCase();
+      if (/^\d+$/.test(lw) || STOP.has(lw) || GROUP_STOP.has(lw) || MONTHS_DAYS.has(lw)) continue;
+      out.add(stemOf(lw));
+    }
+    return out;
+  }
+
+  // Whole days since 1970, used only to measure how far apart two stories are.
+  function dayNumber(seendate) {
+    const t = Date.parse(fmtDate(seendate) + "T00:00:00Z");
+    return isNaN(t) ? null : Math.round(t / 864e5);
+  }
+
+  function sameStory(a, b) {
+    if (a.day !== null && b.day !== null && Math.abs(a.day - b.day) > GROUP_DAYS) return false;
+    const small = a.words.size <= b.words.size ? a.words : b.words;
+    const big = small === a.words ? b.words : a.words;
+    if (small.size < GROUP_MIN_SHARED) return false;
+    let shared = 0;
+    small.forEach((w) => { if (big.has(w)) shared++; });
+    return shared >= GROUP_MIN_SHARED
+      && shared / small.size >= GROUP_MIN_SHARE
+      && shared / big.size >= GROUP_MIN_SHARE_LONG;
+  }
+
   function groupRows(rows) {
     const groups = [];
-    const byKey = new Map();
+    const byKey = new Map();   // identical opening -> its group
+    const byWord = new Map();  // distinctive word -> the groups whose headline uses it
     for (const row of rows) {
       const key = storyKey(row);
       if (key && byKey.has(key)) { byKey.get(key).rows.push(row); continue; }
-      const g = { rows: [row] };
+      const cand = { words: keyWords(row.title), day: dayNumber(row.seendate) };
+      const tried = new Set();
+      let target = null;
+      cand.words.forEach((w) => {
+        (byWord.get(w) || []).forEach((g) => {
+          if (target || tried.has(g)) return;
+          tried.add(g);
+          if (sameStory(cand, g)) target = g;
+        });
+      });
+      if (target) {
+        target.rows.push(row);
+        if (key) byKey.set(key, target);
+        continue;
+      }
+      const g = { rows: [row], words: cand.words, day: cand.day };
       groups.push(g);
       if (key) byKey.set(key, g);
+      g.words.forEach((w) => { if (!byWord.has(w)) byWord.set(w, []); byWord.get(w).push(g); });
     }
     return groups;
   }
