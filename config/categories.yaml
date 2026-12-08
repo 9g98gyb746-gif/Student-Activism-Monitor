@@ -182,6 +182,8 @@ partner_phrases:
   - "juventud sandinista"
   - upoli
   - "unan managua"
+  - ceimm                                  # Centro de Estudios e Información de la
+                                           # Mujer Multiétnica, now part of URACCAN
   # Colombia (added 8 Dec, from the Spanish review)
   - fecode
   - uaiin
@@ -223,10 +225,11 @@ partner_phrases:
   - "universidad rafael landívar"
   - "universidad rafael landivar"
   # NOT listed, because each is an ordinary word or far too short:
-  # CUB (also "cub"/"cubs"), FUL, UNI, UNA, UCA, AEU, UNEN ("se unen" means
-  # "they unite"), CEUB and CDIMA-as-Bolivia. The full names are used instead.
+  # CUB (also "cub"/"cubs"), FUL, UNI, UNA, UCA, AEU and UNEN ("se unen"
+  # means "they unite"). Their full names are used instead.
   # CEUB is left out on purpose: the reviewed example "Expulsan a Max Mendoza
   # del sistema universitario" is an internal university scandal, marked "No".
+  # (CDIMA, above, is the Bolivian partner. The Nicaraguan one is CEIMM.)
 
 # Partner names that are also ordinary words. They count as an identity
 # phrase, but NOT as a student word for the stricter terms ("arrested" ...).
@@ -830,13 +833,25 @@ skip:
   min_title_words: 4
   min_title_chars: 25
 
-# PARTNER COUNTRIES: where SAIH's partners work. A story gets the partner
-# badge (and appears under "Partner countries only") when its main country
-# is one of these. Each name must also appear in the regions list below.
+# SAIH FOCUS COUNTRIES: the countries the monitor highlights. A story gets
+# the orange badge, and leads the "In SAIH focus countries" box, when its
+# main country is one of these. Each name must also appear in the regions
+# list below.
+#
+# These are not all formal partner countries. In Latin America the formal
+# partners are Bolivia and Colombia; Nicaragua is a former partner country
+# (URACCAN, CEIMM and FADCANIC) that SAIH still follows, and Guatemala is
+# under consideration and followed in the meantime. That is why the label
+# says "focus", not "partner".
+#
+# The key below is still called partner_countries because scripts/
+# fetch_ngrams.py reads it by that name; renaming it would mean editing the
+# script too.
 partner_countries:
   - Bolivia
   - Colombia
   - Nicaragua
+  - Guatemala
   - Zambia
   - South Africa
   - Zimbabwe
