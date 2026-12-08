@@ -25,6 +25,79 @@ identity_phrases:
   - "student demonstrators"
   - "student movement"
 
+  # ---- Spanish (added 8 Dec 2026, after review by SAIH's Spanish-speaking
+  # colleagues). Each accented phrase is also listed without accents, because
+  # terms are matched literally: "manifestación" does not match
+  # "manifestacion". Singular and plural are separate lines, because in a
+  # phrase every word but the last must match exactly.
+  - "activista estudiantil"
+  - "activistas estudiantiles"
+  - "dirigente estudiantil"
+  - "dirigentes estudiantiles"
+  - "líder estudiantil"
+  - "lider estudiantil"
+  - "líderes estudiantiles"
+  - "lideres estudiantiles"
+  - "dirigente universitario"
+  - "dirigentes universitarios"
+  - "movimiento estudiantil"
+  - "movimientos estudiantiles"
+  - "movilización estudiantil"
+  - "movilizacion estudiantil"
+  - "movilizaciones estudiantiles"
+  - "protesta estudiantil"
+  - "protestas estudiantiles"
+  - "marcha estudiantil"
+  - "marchas estudiantiles"
+  - "paro estudiantil"
+  - "paros estudiantiles"
+  - "huelga estudiantil"
+  - "huelgas estudiantiles"
+  - "manifestación estudiantil"
+  - "manifestacion estudiantil"
+  - "manifestaciones estudiantiles"
+  - "manifestantes estudiantiles"
+  - "estudiantes manifestantes"
+  - "representantes estudiantiles"
+  - "representante estudiantil"
+  - "federación universitaria"
+  - "federacion universitaria"
+  - "federación de estudiantes"
+  - "federacion de estudiantes"
+  - "agrupación estudiantil"
+  - "agrupacion estudiantil"
+  - "asociación estudiantil"
+  - "asociacion estudiantil"
+  - "centro de estudiantes"
+  - "centros de estudiantes"
+  - "lucha estudiantil"
+  - "luchas estudiantiles"
+  - "militante estudiantil"
+  - "militantes estudiantiles"
+  - "gremio estudiantil"
+  - "asamblea estudiantil"
+  - "asambleas estudiantiles"
+  - "toma de la universidad"
+  - "toma del rectorado"
+  - "toma de instalaciones"
+  - "toma de la facultad"
+  - "toma de colegios"
+  - "toma del paraninfo"
+  - "estudiantes universitarios"
+  - "estudiantes universitarias"
+  - universitarios
+  - universitarias
+  - "huelga de educación"
+  - "huelga de educacion"
+  # "universitarios" and "universitarias" are deliberately broad: two of the
+  # reviewed Bolivian examples ("20 arrestados en refriega policial a
+  # universitarios en Cochabamba") name no other student word, so without
+  # them those stories are missed entirely. Watch them during the trial.
+  # Bare "estudiantes", "universitario" and "universitaria" are NOT listed:
+  # they appear in every education story and in "ciudad universitaria".
+  # "toma" is NOT listed on its own: it would match "tomate", "tomar una
+  # decisión" and "toma de posesión". Only the "toma de ..." phrases above.
+
 # PARTNER NAMES: student unions, education campaigns and other partners of
 # SAIH. A story that names one of them counts like an identity
 # phrase above (it still needs a repression term, with the same context
@@ -91,6 +164,70 @@ partner_phrases:
   # Abbreviations NOT listed because they are also ordinary words or other
   # organisations: SRC, GALA, CRIC, PCN. Their full names are listed above.
 
+  # ---- Latin America (added 8 Dec 2026) ----
+  # This list also holds student organisations and universities that are NOT
+  # SAIH partners. A name here only tells the monitor the story is about
+  # students; the orange partner badge comes from the country, not from this
+  # list, so nothing here marks a non-partner as a partner.
+  # Nicaragua (former partners; SAIH still follows cases there)
+  - uraccan
+  - fadcanic
+  - "movimiento estudiantil 19"
+  - "movimiento universitario 19"
+  - "alianza universitaria nicaragüense"
+  - "alianza universitaria nicaraguense"
+  - "coordinadora universitaria"
+  - "unión de estudiantes universitarios"
+  - "union de estudiantes universitarios"
+  - "juventud sandinista"
+  - upoli
+  - "unan managua"
+  # Colombia (added 8 Dec, from the Spanish review)
+  - fecode
+  - uaiin
+  - "movimiento juvenil álvaro ulcué"
+  - "movimiento juvenil alvaro ulcue"
+  - "unión nacional de estudiantes"
+  - "union nacional de estudiantes"
+  - "asociación colombiana de representantes"
+  - "asociacion colombiana de representantes"
+  - "federación nacional de representantes"
+  - "federacion nacional de representantes"
+  - "universidad pedagógica nacional"
+  - "universidad pedagogica nacional"
+  - "universidad de antioquia"
+  # Bolivia (added 8 Dec, from the Spanish review)
+  - umsa
+  - umss
+  - upea
+  - uagrm
+  - uatf
+  - usfx
+  - unsxx
+  - uajms
+  - uabjb
+  - unibol
+  - "federación universitaria local"
+  - "federacion universitaria local"
+  - "transformación universitaria"
+  - "transformacion universitaria"
+  - "central obrera boliviana"
+  # Guatemala (not a partner country; SAIH follows cases there)
+  - usac
+  - sancarlistas
+  - "asociación de estudiantes universitarios"
+  - "asociacion de estudiantes universitarios"
+  - "universidad de san carlos"
+  - "paraninfo universitario"
+  - cunoc
+  - "universidad rafael landívar"
+  - "universidad rafael landivar"
+  # NOT listed, because each is an ordinary word or far too short:
+  # CUB (also "cub"/"cubs"), FUL, UNI, UNA, UCA, AEU, UNEN ("se unen" means
+  # "they unite"), CEUB and CDIMA-as-Bolivia. The full names are used instead.
+  # CEUB is left out on purpose: the reviewed example "Expulsan a Max Mendoza
+  # del sistema universitario" is an internal university scandal, marked "No".
+
 # Partner names that are also ordinary words. They count as an identity
 # phrase, but NOT as a student word for the stricter terms ("arrested" ...).
 partner_phrases_generic:
@@ -101,35 +238,240 @@ categories:
     label: "Physical violence & killings"
     # "shot" was removed: too ambiguous in everyday English ("shot" a photo,
     # "long shot"). Add it back if you find real misses.
-    terms: [beaten, assaulted, "tear gas", killed, murdered, disappeared, tortured]
+    terms:
+      - beaten
+      - assaulted
+      - "tear gas"
+      - killed
+      - murdered
+      - disappeared
+      - tortured
+      # Spanish (added 8 Dec 2026)
+      - golpead
+      - agredid
+      - asesinad
+      - torturad
+      - "desaparición forzada"
+      - "desaparicion forzada"
+      - "desapariciones forzadas"
+      - desaparecid
+      - "gas lacrimógeno"
+      - "gas lacrimogeno"
+      - "gases lacrimógenos"
+      - "gases lacrimogenos"
+      - "bomba lacrimógena"
+      - "bomba lacrimogena"
+      - "bombas lacrimógenas"
+      - "bombas lacrimogenas"
+      - gasificad
+      - balead
+      - reprimid
+      - represión
+      - represion
+      - herid
+      - violentad
 
   - id: detention_arrest
     label: "Arrests & detention"
-    terms: [arrested, detained, jailed, imprisoned, "held in custody", "taken into custody"]
+    terms:
+      - arrested
+      - detained
+      - jailed
+      - imprisoned
+      - "held in custody"
+      - "taken into custody"
+      # Spanish (added 8 Dec 2026)
+      - detenid
+      - detenci
+      - capturad
+      - "captura de"
+      - aprehendid
+      - aprehensi
+      - arrestad
+      - apresad
+      - encarcelad
+      - "preso político"
+      - "preso politico"
+      - "presos políticos"
+      - "presos politicos"
+      - preso
+      - presos
+      - "privado de libertad"
+      - "privados de libertad"
+      - "bajo custodia"
+      - retenid
+      - interrogad
+      - interrogatori
+      - secuestrad
+      - excarcelad
 
   - id: legal_harassment
     label: "Legal harassment & lawfare"
     # "lawsuit" was removed: most hits were institutions vs. government
     # (e.g. Harvard funding), not legal action against student activists.
-    terms: [charged, prosecuted, indicted, "criminal case", sedition, "anti-terrorism law", criminalized]
+    terms:
+      - charged
+      - prosecuted
+      - indicted
+      - "criminal case"
+      - sedition
+      - "anti-terrorism law"
+      - criminalized
+      # Spanish (added 8 Dec 2026)
+      - procesad
+      - condenad
+      - imputad
+      - imputaci
+      - indultad
+      - criminalizad
+      - criminalizaci
+      - judicializad
+      - judicializaci
+      - "orden de captura"
+      - "órdenes de captura"
+      - "ordenes de captura"
+      - "proceso penal"
+      - "procesos penales"
+      - sedición
+      - sedicion
+      - terrorismo
+      - terrorista
+      - terroristas
+      - acusad
+      - "instigación pública"
+      - "instigacion publica"
+      - "detención preventiva"
+      - "detencion preventiva"
+      - "ligado a proceso"
+      - "usurpación agravada"
+      - "usurpacion agravada"
 
   - id: institutional_sanction
     label: "Institutional & academic sanctions"
-    terms: [expelled, suspended, "denied degree", "disciplinary action", "banned from campus", "withheld diploma"]
+    terms:
+      - expelled
+      - suspended
+      - "denied degree"
+      - "disciplinary action"
+      - "banned from campus"
+      - "withheld diploma"
+      # Spanish (added 8 Dec 2026)
+      - expulsad
+      - expulsi
+      - "sanción disciplinaria"
+      - "sancion disciplinaria"
+      - "sanciones disciplinarias"
+      - "proceso disciplinario"
+      - "procesos disciplinarios"
+      - "cancelación de matrícula"
+      - "cancelacion de matricula"
+      - "separado de la universidad"
+      - "separados de la universidad"
+      - "prohibido el ingreso"
+      - suspendid
+      - "eliminación de registros"
+      - "eliminacion de registros"
 
   - id: surveillance_intimidation
     label: "Surveillance, threats & intimidation"
-    terms: [surveillance, intimidated, threatened, harassed, monitored, stalked, "death threat"]
+    terms:
+      - surveillance
+      - intimidated
+      - threatened
+      - harassed
+      - monitored
+      - stalked
+      - "death threat"
+      # Spanish (added 8 Dec 2026)
+      - amenaz
+      - "amenaza de muerte"
+      - "amenazas de muerte"
+      - hostigad
+      - hostigamiento
+      - intimidado
+      - intimidada
+      - intimidados
+      - intimidadas
+      - intimidación
+      - intimidacion
+      - perseguid
+      - persecución
+      - persecucion
+      - vigilad
+      - vigilancia
+      - espiad
+      - espionaje
+      - acoso
+      - asedio
+      - señalamiento
+      - senalamiento
+      - señalamientos
+      - senalamientos
+      - panfleto
+      - panfletos
 
   - id: delegitimization
     label: "Delegitimization & smear campaigns"
-    terms: ["foreign agent", "linked to terrorism", discredited, "smear campaign", "national security threat", "enemy of the state"]
+    terms:
+      - "foreign agent"
+      - "linked to terrorism"
+      - discredited
+      - "smear campaign"
+      - "national security threat"
+      - "enemy of the state"
+      # Spanish (added 8 Dec 2026)
+      - "agente extranjero"
+      - "agentes extranjeros"
+      - "enemigo del estado"
+      - "enemigos del estado"
+      - "enemigo de la patria"
+      - "enemigos de la patria"
+      - "traidor a la patria"
+      - "traidores a la patria"
+      - "traición a la patria"
+      - "traicion a la patria"
+      - golpista
+      - golpistas
+      - "campaña de desprestigio"
+      - "campana de desprestigio"
+      - estigmatizaci
+      - estigmatizad
+      - vándalos
+      - vandalos
+      - vandalismo
+      - "grupos de choque"
 
   - id: visa_immigration
     label: "Visa & immigration retaliation"
-    terms: [deported, "visa revoked", "visa cancelled", "visa canceled", denationalized, "denied re-entry"]
+    terms:
+      - deported
+      - "visa revoked"
+      - "visa cancelled"
+      - "visa canceled"
+      - denationalized
+      - "denied re-entry"
+      # Spanish (added 8 Dec 2026)
+      - deportad
+      - deportaci
+      - "visa revocada"
+      - "visa cancelada"
+      - desnacionalizad
+      - desnacionalizaci
+      - "despojado de la nacionalidad"
+      - "despojados de la nacionalidad"
+      - apátrida
+      - apatrida
+      - apátridas
+      - apatridas
+      - "expulsado del país"
+      - "expulsado del pais"
+      - "expulsados del país"
+      - "expulsados del pais"
+      - desterrad
+      - destierro
+      - "negado el ingreso"
 
-# SECOND SIGNAL: some terms are too ambiguous on their own ("suspended" a
+# SECOND SIGNAL: some terms are too ambiguous on their own ("suspendido" a
 # service, "charged" a battery, "killed" in a war story). The terms listed
 # here are only counted when one of the context words appears within
 # `distance` words of them. Every term listed must also be a term in a
@@ -159,6 +501,40 @@ second_signal:
     - beaten
     - tortured
     - murdered
+    # Spanish (added 8 Dec 2026)
+    - acusad
+    - vigilancia
+    - vigilad
+    - amenaz
+    - golpead
+    - herid
+    - preso
+    - presos
+    - acoso
+    - asesinad
+    - suspendid
+    - expulsad
+    - "sanción disciplinaria"
+    - "sancion disciplinaria"
+    - desaparecid
+    - represión
+    - represion
+    - reprimid
+    - retenid
+    - condenad
+    - procesad
+    - terrorismo
+    - detenid
+    - capturad
+    - arrestad
+    - aprehendid
+    - encarcelad
+    - imputad
+    - torturad
+    - violentad
+    - secuestrad
+    - asedio
+    - balead
   context_words:
     - protest
     - demonstrat
@@ -193,6 +569,80 @@ second_signal:
     - "academic freedom"
     - "university autonomy"
     - academic
+    # Spanish protest and police words (added 8 Dec 2026). The per-country
+    # words come from the review: BO blockades and marches, CO clashes on
+    # campus, NI the 2018 protests and exile.
+    - protesta
+    - manifestación
+    - manifestacion
+    - manifestantes
+    - marcha
+    - movilización
+    - movilizacion
+    - paro
+    - huelga
+    - bloqueo
+    - bloqueador
+    - plantón
+    - planton
+    - disturbios
+    - enfrentamiento
+    - policía
+    - policia
+    - antidisturbios
+    - antimotines
+    - "fuerza pública"
+    - "fuerza publica"
+    - "gas lacrimógeno"
+    - "gas lacrimogeno"
+    - "balas de goma"
+    - represión
+    - represion
+    - activista
+    - marchistas
+    - "punto de bloqueo"
+    - cabildo
+    - "huelga de hambre"
+    - piquete
+    - "toma del rectorado"
+    - gases
+    - "paro nacional"
+    - "cese de actividades"
+    - "anormalidad académica"
+    - "anormalidad academica"
+    - "asamblea permanente"
+    - tropel
+    - capuchos
+    - encapuchados
+    - "papa bomba"
+    - aturdidoras
+    - minga
+    - tranques
+    - "piquete exprés"
+    - "piquete expres"
+    - "azul y blanco"
+    - atrincherados
+    - paramilitares
+    - turbas
+    - asedio
+    - allanamiento
+    - desalojo
+    - undmo
+    - unadi
+    - esmad
+    - utop
+    - felcc
+    - "plaza del estudiante"
+    - chonchocoro
+    - "camión hidrante"
+    - "camion hidrante"
+    - "gas pimienta"
+    - represivo
+    - "criminalización de la protesta"
+    - "criminalizacion de la protesta"
+    # "Neptuno" (a Bolivian police water cannon) and "Prado" are left out:
+    # both are ordinary words. In Colombia "disidencia" means armed groups,
+    # not student factions, so it is not used as a Spanish context word.
   # STRICTER TERMS: these terms (they must also be listed under `terms` above)
   # are only counted when one of the student words below is near, not just any
   # context word. "Suspended" in a riot story (a metro line, a flight) then no
@@ -219,6 +669,33 @@ second_signal:
     - beaten
     - tortured
     - murdered
+    # Spanish (added 8 Dec 2026)
+    - suspendid
+    - expulsad
+    - "sanción disciplinaria"
+    - "sancion disciplinaria"
+    - asesinad
+    - golpead
+    - herid
+    - detenid
+    - capturad
+    - arrestad
+    - aprehendid
+    - encarcelad
+    - preso
+    - presos
+    - desaparecid
+    - amenaz
+    - torturad
+    - condenad
+    - procesad
+    - terrorismo
+    - represión
+    - represion
+    - reprimid
+    - violentad
+    - secuestrad
+    - balead
   student_context_words:
     - student
     - pupil
@@ -236,6 +713,26 @@ second_signal:
     - classes
     - classroom
     - activist
+    # Spanish (added 8 Dec 2026)
+    - estudiante
+    - estudiantil
+    - universitari
+    - universidad
+    - colegio
+    - escuela
+    - alumn
+    - docente
+    - profesor
+    - catedrátic
+    - catedratic
+    - campus
+    - facultad
+    - rector
+    - secundaria
+    - bachiller
+    - escolar
+    - preparatoria
+    - claustro
 
 # IGNORE PHRASES: a repression term that is part of one of these phrases does
 # not count where the phrase occurs, so "sexually assaulted" is not counted as
@@ -366,6 +863,10 @@ partner_countries:
 #     an alias for Palestine (a "Palestinian protest lawsuit" is usually a
 #     US court case); "Palestine", "Gaza" and "West Bank" are. Phrases like
 #     "pro-Palestinian" and "anti-Israel" are ignored for location purposes.
+#   - Spanish aliases added 8 Dec 2026. Left out on purpose because they are
+#     ordinary words or belong to several countries: "español" (the language,
+#     in every Spanish article), "el alto", "Potosí" (also San Luis Potosí),
+#     "Sucre", "Córdoba", "Valencia", "Rosario", "San José".
 regions:
   - name: "North America"
     countries:
@@ -374,29 +875,29 @@ regions:
 
   - name: "Latin America & Caribbean"
     countries:
-      - "Mexico | mexican | ayotzinapa | mexico city"
-      - "Guatemala | guatemalan"
+      - "Mexico | mexican | ayotzinapa | mexico city | méxico | mexicano | mexicana | guadalajara | monterrey | unam"
+      - "Guatemala | guatemalan | guatemalteco | guatemalteca | guatemaltecos | usac | sancarlistas | ciudad de guatemala | cunoc"
       - "Belize"
-      - "Honduras | honduran | tegucigalpa"
-      - "El Salvador | salvadoran | san salvador"
-      - "Nicaragua | nicaraguan | managua"
-      - "Costa Rica | costa rican"
-      - "Panama | panamanian"
-      - "Cuba | cuban | havana"
+      - "Honduras | honduran | tegucigalpa | hondureño | hondureno | hondureña | hondurena"
+      - "El Salvador | salvadoran | san salvador | salvadoreño | salvadoreno | salvadoreña | salvadorena"
+      - "Nicaragua | nicaraguan | managua | nicaragüense | nicaraguense | nicaragüenses | nicaraguenses | uraccan | upoli | fadcanic | ortega | rosario murillo | bluefields"
+      - "Costa Rica | costa rican | costarricense"
+      - "Panama | panamanian | panameño | panameno | ciudad de panamá | ciudad de panama"
+      - "Cuba | cuban | havana | cubano | cubana"
       - "Haiti | haitian | port-au-prince"
-      - "Dominican Republic"
+      - "Dominican Republic | república dominicana | republica dominicana | dominicano | santo domingo"
       - "Jamaica | jamaican"
       - "Trinidad and Tobago"
-      - "Colombia | colombian | bogota | bogotá | medellin | nomadesc"
-      - "Venezuela | venezuelan | caracas"
-      - "Ecuador | ecuadorian | quito"
-      - "Peru | peruvian | lima"
-      - "Bolivia | bolivian | la paz"
-      - "Chile | chilean | santiago"
-      - "Argentina | argentine | argentinian | buenos aires"
-      - "Uruguay | uruguayan | montevideo"
-      - "Paraguay | paraguayan | asuncion"
-      - "Brazil | brazilian | brasilia | sao paulo | são paulo | rio de janeiro"
+      - "Colombia | colombian | bogota | bogotá | medellin | nomadesc | colombiano | colombiana | colombianos | cali | barranquilla | cartagena | popayán | popayan | cauca | antioquia | undmo | unadi | esmad | uaiin | fecode"
+      - "Venezuela | venezuelan | caracas | venezolano | venezolana | maracaibo"
+      - "Ecuador | ecuadorian | quito | ecuatoriano | ecuatoriana | guayaquil"
+      - "Peru | peruvian | lima | perú | peruano | peruana | arequipa | cusco"
+      - "Bolivia | bolivian | la paz | boliviano | boliviana | bolivianos | cochabamba | santa cruz de la sierra | oruro | umsa | umss | upea | uagrm | rodrigo paz | chonchocoro"
+      - "Chile | chilean | santiago | chileno | chilena | valparaíso | valparaiso"
+      - "Argentina | argentine | argentinian | buenos aires | argentino | la plata"
+      - "Uruguay | uruguayan | montevideo | uruguayo"
+      - "Paraguay | paraguayan | asuncion | paraguayo | asunción"
+      - "Brazil | brazilian | brasilia | sao paulo | são paulo | rio de janeiro | brasileño | brasileno | brasil"
       - "Guyana"
       - "Suriname"
 
@@ -407,7 +908,7 @@ regions:
       - "France | french | paris | macron"
       - "Germany | german | berlin"
       - "Italy | italian | rome"
-      - "Spain | spanish | madrid | barcelona"
+      - "Spain | spanish | madrid | barcelona | españa | espana | sevilla"
       - "Portugal | portuguese | lisbon"
       - "Netherlands | dutch | amsterdam"
       - "Belgium | belgian | brussels"
@@ -590,6 +1091,17 @@ scope_terms:
     - lycee
     - lycéen
     - lyceen
+    # Spanish (added 8 Dec 2026)
+    - colegio
+    - colegiales
+    - secundaria
+    - "estudiantes de secundaria"
+    - bachillerato
+    - bachilleres
+    - escolares
+    - preparatoria
+    - liceo
+    - liceos
   tertiary:
     - university
     - universities
@@ -606,6 +1118,19 @@ scope_terms:
     - polytechnic
     - varsity
     - vice-chancellor
+    # Spanish (added 8 Dec 2026)
+    - universidad
+    - universidades
+    - universitario
+    - universitaria
+    - facultad
+    - campus
+    - rector
+    - catedrático
+    - catedratico
+    - posgrado
+    - pregrado
+    - claustro
   # Sexual exploitation, abuse and harassment
   seah:
     - "sexual assault"
@@ -627,3 +1152,18 @@ scope_terms:
     - "sexually harassed"
     - "title ix"
     - seah
+    # Spanish (added 8 Dec 2026). Bare "violación" is deliberately NOT here:
+    # it also means a violation of rights, so "violación de derechos humanos
+    # de los estudiantes" would be mis-tagged as a sexual-abuse story and
+    # then skipped. "violación sexual" is used instead.
+    - "acoso sexual"
+    - "abuso sexual"
+    - "violencia sexual"
+    - "violación sexual"
+    - "violacion sexual"
+    - "hostigamiento sexual"
+    - "agresión sexual"
+    - "agresion sexual"
+    - violador
+    - violadores
+    - feminicidio
