@@ -23,6 +23,8 @@ How it works:
       * watchlist_country: the country again, but only if it is one of
         SAIH's partner countries (drives the partner badge and filter)
       * scope_tags: high_school, seah (drive the dashboard's "Hide" filters)
+      * matched_identity: which student phrase(s) or partner name(s) were
+        found, so a review can tell which phrases earn their place
   - URLs that look like listing pages (author, tag, category, search,
     pagination), home pages, very short or generic titles, and the domains
     and web-address patterns listed under "skip" in the config (for example
@@ -97,9 +99,13 @@ FIELDNAMES = [
     "scope_tags",  # semicolon-separated: high_school, seah
     "country",  # the country the story is mainly about (may be blank)
     "region",  # region of that country, or "Unclear"
+    "matched_identity",  # which student phrase(s) or partner name(s) were found
 ]
 
 UNCLEAR = "Unclear"
+
+# How many identity phrases to record per article (see identity_hits).
+MAX_IDENTITY_RECORDED = 4
 
 MAX_MINUTES_PER_RUN = 1440  # at most a day of GDELT files per run (so a run can catch up after a gap)
 MAX_RUN_SECONDS = 15 * 60  # stop starting new minutes after this long, so the run ends and commits
@@ -135,10 +141,27 @@ PROXIMITY_WORDS = 50
 MAX_TRIGRAM_REPEATS = 5
 DIAGNOSTIC_MAX_WORDS = 600  # how far to look when logging the distance of weak matches
 
+_PORT_RE = re.compile(r":\d+$")
+
+
+def host_of(netloc):
+    """The bare host name: lower case, without "www." and without the port.
+    Some sites publish addresses with an explicit port
+    (https://colombia.com:443/...). Without stripping it, the host would read
+    "colombia.com:443" and would never match an entry in the skip list."""
+    host = _PORT_RE.sub("", netloc.strip().lower())
+    return host[4:] if host.startswith("www.") else host
+
+
 # URL path segments that mark listing/archive pages rather than articles.
 NON_ARTICLE_PATH_SEGMENTS = {
     "author", "authors", "tag", "tags", "category", "categories",
     "topic", "topics", "archive", "archives", "search", "page",
+    # Spanish equivalents (added 9 Dec 2026): larioja.com/autor/... was being
+    # recorded as a story.
+    "autor", "autores", "etiqueta", "etiquetas", "categoria", "categorias",
+    "buscar", "busqueda", "tema", "temas", "seccion", "secciones",
+    "archivo", "pagina", "paginas", "columnistas",
 }
 
 
@@ -331,6 +354,23 @@ def term_hits(phrase, m):
             if n:
                 out.append((ci, term, n, term in m.ambiguous))
     return out
+
+
+def identity_hits(text, m):
+    """Which student phrases (or partner names) the article contains, the most
+    frequent first, at most MAX_IDENTITY_RECORDED of them, separated by
+    semicolons. The phrase is reported as it is written in the config, not as
+    it appears in the article ("student protest", not "student protests").
+
+    This is only called for articles that are being recorded, never for the
+    many that are thrown away, so it adds nothing to the cost of a run. It
+    exists so that a review of data/hits.csv can say which phrases are
+    bringing in good stories and which are bringing in noise."""
+    counts = Counter()
+    for rx in m.identity.patterns:
+        for hit in rx.finditer(text):
+            counts[_norm(hit.group(0))] += 1
+    return ";".join(phrase for phrase, _ in counts.most_common(MAX_IDENTITY_RECORDED))
 
 
 def pick_category(hit_lists, m):
@@ -624,12 +664,11 @@ def skip_reason(url, title, m):
         parsed = urlparse(url)
     except Exception:
         return "bad url"
-    domain = parsed.netloc.lower()
-    domain = domain[4:] if domain.startswith("www.") else domain
+    domain = host_of(parsed.netloc)
     if any(domain == d or domain.endswith("." + d) for d in m.skip_domains):
         return "skipped domain"
     if any(rx.search(url) for rx in m.skip_url_res):
-        return "skipped web address (entertainment section)"
+        return "skipped web address (section on the skip list)"
     if parsed.path in ("", "/"):
         return "home page"
     t = (title or "").strip()
@@ -645,10 +684,18 @@ def skip_reason(url, title, m):
 # ------------------------------------------------------------ data upgrade
 
 def ensure_schema(m):
-    """Upgrade an older data/hits.csv in place: new header, padded rows, and
-    headline-based country/region (and, for the very oldest rows, scope
-    tags). Does nothing if the header is already current. Refuses to touch
-    an unrecognised header rather than risk misaligning columns."""
+    """Upgrade an older data/hits.csv in place: new header and padded rows.
+    Does nothing if the header is already current. Refuses to touch an
+    unrecognised header rather than risk misaligning columns.
+
+    Country, region and scope tags are only filled in for files that do not
+    have those columns yet. They are worked out from the headline alone, and
+    a row that was first recorded from the full article text is tagged better
+    than a headline can manage: re-deriving it would move hundreds of rows to
+    "Unclear" (a headline such as "Trump blames French unrest on mass
+    migration" names two regions, so it decides nothing). Adding a column
+    must never degrade the rows already in the file.
+    """
     if not DATA_PATH.exists():
         return
     with open(DATA_PATH, "r", encoding="utf-8", newline="") as f:
@@ -666,6 +713,7 @@ def ensure_schema(m):
 
     idx = {name: i for i, name in enumerate(FIELDNAMES)}
     has_scope = "scope_tags" in header
+    has_location = "country" in header and "region" in header
     migrated = [FIELDNAMES]
     regions = Counter()
     for row in rows[1:]:
@@ -673,10 +721,13 @@ def ensure_schema(m):
             raise SystemExit("ERROR: a row in data/hits.csv has more columns than its header; stopping.")
         row = row + [""] * (len(FIELDNAMES) - len(row))
         title = row[idx["title"]]
-        country, region = locate(title, None, m)
-        row[idx["country"]] = country
-        row[idx["region"]] = region
-        row[idx["watchlist_country"]] = partner_of(country, m)
+        if has_location:
+            region = row[idx["region"]] or UNCLEAR
+        else:
+            country, region = locate(title, None, m)
+            row[idx["country"]] = country
+            row[idx["region"]] = region
+            row[idx["watchlist_country"]] = partner_of(country, m)
         if not has_scope:
             row[idx["scope_tags"]] = classify_scope_title(title, m)
         regions[region] += 1
@@ -687,9 +738,15 @@ def ensure_schema(m):
         csv.writer(f).writerows(migrated)
     os.replace(tmp, DATA_PATH)
     total = len(migrated) - 1
+    added = [c for c in FIELDNAMES if c not in header]
     print(
-        f"Upgraded data/hits.csv: {total} existing rows given a country and region from their "
-        f"headlines ({regions[UNCLEAR]} unclear); partner-country tags recalculated."
+        f"Upgraded data/hits.csv: {total} existing rows kept, new column(s) added: "
+        + (", ".join(added) or "none")
+        + (
+            f". Country and region worked out from headlines ({regions[UNCLEAR]} unclear)."
+            if not has_location
+            else ". Existing country, region and focus-country tags left untouched."
+        )
     )
 
 
@@ -804,8 +861,7 @@ def reformat_date(iso_date):
 
 def domain_from_url(url):
     try:
-        netloc = urlparse(url).netloc
-        return netloc[4:] if netloc.startswith("www.") else netloc
+        return host_of(urlparse(url).netloc)
     except Exception:
         return ""
 
@@ -878,6 +934,7 @@ def process_minute(dt, m, existing_urls):
                 "scope_tags": scope,
                 "country": country,
                 "region": region,
+                "matched_identity": identity_hits(text, m),
             }
         )
     return rows, True
