@@ -25,6 +25,10 @@ How it works:
       * scope_tags: high_school, seah (drive the dashboard's "Hide" filters)
       * matched_identity: which student phrase(s) or partner name(s) were
         found, so a review can tell which phrases earn their place
+      * nearest_term_words: how far apart the student phrase and the nearest
+        repression term are. Nothing is filtered on this yet; it is recorded
+        so that a review can see whether distance predicts noise, and set a
+        limit on evidence rather than on a guess.
   - URLs that look like listing pages (author, tag, category, search,
     pagination), home pages, very short or generic titles, and the domains
     and web-address patterns listed under "skip" in the config (for example
@@ -100,6 +104,7 @@ FIELDNAMES = [
     "country",  # the country the story is mainly about (may be blank)
     "region",  # region of that country, or "Unclear"
     "matched_identity",  # which student phrase(s) or partner name(s) were found
+    "nearest_term_words",  # words between the student phrase and the nearest term
 ]
 
 UNCLEAR = "Unclear"
@@ -141,18 +146,6 @@ PROXIMITY_WORDS = 50
 MAX_TRIGRAM_REPEATS = 5
 DIAGNOSTIC_MAX_WORDS = 600  # how far to look when logging the distance of weak matches
 
-_PORT_RE = re.compile(r":\d+$")
-
-
-def host_of(netloc):
-    """The bare host name: lower case, without "www." and without the port.
-    Some sites publish addresses with an explicit port
-    (https://colombia.com:443/...). Without stripping it, the host would read
-    "colombia.com:443" and would never match an entry in the skip list."""
-    host = _PORT_RE.sub("", netloc.strip().lower())
-    return host[4:] if host.startswith("www.") else host
-
-
 # URL path segments that mark listing/archive pages rather than articles.
 NON_ARTICLE_PATH_SEGMENTS = {
     "author", "authors", "tag", "tags", "category", "categories",
@@ -163,6 +156,18 @@ NON_ARTICLE_PATH_SEGMENTS = {
     "buscar", "busqueda", "tema", "temas", "seccion", "secciones",
     "archivo", "pagina", "paginas", "columnistas",
 }
+
+
+_PORT_RE = re.compile(r":\d+$")
+
+
+def host_of(netloc):
+    """The bare host name: lower case, without "www." and without the port.
+    Some sites publish addresses with an explicit port
+    (https://colombia.com:443/...). Without stripping it, the host would read
+    "colombia.com:443" and would never match an entry in the skip list."""
+    host = _PORT_RE.sub("", netloc.strip().lower())
+    return host[4:] if host.startswith("www.") else host
 
 
 def looks_like_listing_page(url):
@@ -935,6 +940,7 @@ def process_minute(dt, m, existing_urls):
                 "country": country,
                 "region": region,
                 "matched_identity": identity_hits(text, m),
+                "nearest_term_words": "" if nearest is None else nearest,
             }
         )
     return rows, True
