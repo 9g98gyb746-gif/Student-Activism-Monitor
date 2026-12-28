@@ -8,6 +8,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "hits.csv"
 OUT_PATH = ROOT / "docs" / "data.json"
 
+# Columns used only when reviewing the search rules. They stay in data/hits.csv
+# but are left out of the dashboard's data file, which does not need them.
+REVIEW_ONLY_COLUMNS = {"matched_identity"}
+
 
 def main():
     if DATA_PATH.exists():
@@ -16,6 +20,7 @@ def main():
     else:
         rows = []
 
+    rows = [{k: v for k, v in r.items() if k not in REVIEW_ONLY_COLUMNS} for r in rows]
     rows.sort(key=lambda r: r.get("seendate", ""), reverse=True)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
