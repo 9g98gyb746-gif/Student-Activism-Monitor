@@ -548,17 +548,19 @@
   // penalty word in the headline. Arrests and violence are left out on purpose: they are
   // dominated by nationwide protests.
   const PEN_CATS = new Set(["institutional_sanction", "legal_harassment", "visa_immigration", "delegitimization", "surveillance_intimidation"]);
-  const CAMPUS_RX = /universit|campus|college|rector|vice-chancellor|\bVC\b|lecturer|professor|academic|faculty|student union|students.? union|students?\b|pupil/i;
-  const PEN_CUE_RX = /suspen|expel|\bban(?:s|ned)?\b|disciplin|sanction|punish|probe|investigat|crackdown|surveil|spyware|pegasus|deport|visa|revok|charged|prosecut|\bsue[sd]?\b|lawsuit|fired|dismiss|terminat|monitor|threat|target|silenc|censor|restrict|retaliat|blacklist|cancel|academic freedom|free speech|code of conduct|repress|intimidat|harass|foreign agent|speech|arrest|detain/i;
-  const PEN_EXCLUDE_RX = /fraternit|sororit|sexual|\brape|assault probe/i;
+  // Each list has the English words first, then the Spanish ones. "Investigación" is left out of the
+  // Spanish penalty words because it also means academic research. "(?<!di)rector" skips "director".
+  const CAMPUS_RX = /universit|campus|college|(?<!di)rector|vice-chancellor|\bVC\b|lecturer|professor|academic|faculty|student union|students.? union|students?\b|pupil|universidad|estudiant|alumn[oa]|docente|profesor|catedr[aá]tic|facultad|normalista/i;
+  const PEN_CUE_RX = /suspen|expel|\bban(?:s|ned)?\b|disciplin|sanction|punish|probe|investigat|crackdown|surveil|spyware|pegasus|deport|visa|revok|charged|prosecut|\bsue[sd]?\b|lawsuit|fired|dismiss|terminat|monitor|threat|target|silenc|censor|restrict|retaliat|blacklist|cancel|academic freedom|free speech|code of conduct|repress|intimidat|harass|foreign agent|speech|arrest|detain|expuls|sancion(?!ar)|castig|procesad[oa]|imputad|acusad|condenad|judicializ|criminaliz|amenazas|amenazad[oa]|hostig|persegui|persecuci|intimidaci|detenid|detenci|vigilancia|espionaje|censura|silenciad|represi[oó]n|represiv|reprim|desterrad|destierro|despedid|autonom[ií]a universitaria|libertad de c[aá]tedra/i;
+  const PEN_EXCLUDE_RX = /fraternit|sororit|sexual|\brape|assault probe|feminicid|hackear|hackeo|suspend\w+ (?:las )?clases|consumo de alcohol/i;
   // "Palestine solidarity on campuses": a Palestine/Gaza word AND a student/campus word in the headline.
-  const PAL_RX = /palestin|gaza|anti-israel|zionis|hamas|oct\.? 7|intifada/i;
-  const STUDENT_RX = /student|universit|campus|college|faculty|professor|academic|encampment/i;
+  const PAL_RX = /palestin|gaza|anti-israel|zionis|sionis|hamas|oct\.? 7|intifada/i;
+  const STUDENT_RX = /student|universit|campus|college|faculty|professor|academic|encampment|estudiant|universidad|alumn[oa]|docente|profesor|facultad|acampada/i;
   const PAL_EXCLUDE_RX = /riot|nationwide|turmoil/i;
   // Older rows were given the Palestine (focus country) badge when a story only mentioned Palestine
   // a lot. For those, the headline must name Palestine, Gaza or the West Bank as a place, not as a stance.
   const PAL_PLACE_RX = /palestin|gaza|west bank|ramallah/i;
-  const PAL_STANCE_RX = /(?:pro|anti)[\s-]palestin|solidarity with palestin|support(?:ing)?(?: for)? palestin|in support of palestin|free palestin|for palestin/i;
+  const PAL_STANCE_RX = /(?:pro|anti)[\s-]palestin|solidarity with palestin|support(?:ing)?(?: for)? palestin|in support of palestin|free palestin|for palestin|propalestin|solidaridad con palestin|apoyo a palestin|(?:por|con) palestin|palestina libre/i;
 
   // Known people whose cases belong under "Palestine solidarity". Edit this list by hand. A name must be
   // written in full, and the headline must also contain a penalty word (PEN_CUE_RX), so memoir reviews,

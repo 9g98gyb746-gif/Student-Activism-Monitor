@@ -891,6 +891,53 @@ partner_countries:
   - Myanmar
   - Palestine
 
+# PARTNER HOME COUNTRIES: when neither the headline nor the text settles where a
+# story is set, but it names one of these organisations, the story gets that
+# country, and so reaches the "In SAIH focus countries" box. Each name must also
+# be listed under partner_phrases above. Left out on purpose:
+#   - "Fe y Alegría", which runs schools across Latin America
+#   - names that other organisations could share ("college lecturers
+#     association", "progressive teachers union", "consejo regional indígena")
+#   - Palestine, which is only ever taken from the headline: solidarity stories
+#     elsewhere often name Palestinian universities
+partner_home_countries:
+  Zimbabwe:
+    - zinasu
+    - "zimbabwe national students union"
+    - ecozi
+    - "education coalition of zimbabwe"
+    - colaz
+    - coalz
+    - ptuz
+    - saywhat
+    - yett
+    - zlhr
+    - "zimbabwe lawyers for human rights"
+    - galz
+    - "gays and lesbians of zimbabwe"
+  Zambia:
+    - zanasu
+    - "zambia national students union"
+    - zanec
+    - "zambia national education coalition"
+  South Africa:
+    - "gender dynamix"
+    - "gay and lesbian memory"
+  Colombia:
+    - "asociación colombiana de estudiantes"
+    - "asociacion colombiana de estudiantes"
+    - "çxhab wala kiwe"
+    - nomadesc
+    - "proceso de comunidades negras"
+  Bolivia:
+    - "funproeib andes"
+    - adesproc
+    - cdima
+  Nicaragua:
+    - uraccan
+    - fadcanic
+    - ceimm
+
 # REGIONS: every country belongs to exactly one region (these power the
 # dashboard's region dropdown). Each entry is  "Name | alias | alias ...".
 # The name and every alias are matched as whole words in the headline and
