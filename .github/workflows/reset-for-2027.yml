@@ -1,16 +1,31 @@
-name: Reset the monitor for 2027
+name: Reset the monitor for a new year
 
-# Run this by hand from the Actions tab, once, at the end of December.
-# It keeps every story collected so far (they move to data/archive_2026.csv)
-# and sets the monitor to start again from a clean, empty data/hits.csv.
+# Two ways to run.
 #
-#   dry-run  says what it would do and changes nothing (do this first)
-#   reset    archives, empties and sets the start date, then commits
+# 1. BY ITSELF, every New Year. The schedule below tries several times a day
+#    over the first five days of January and resets once, when it is safe to.
+#    It will NOT reset at the stroke of midnight: the monitor normally runs
+#    several hours behind real time, so at 00:00 on 1 January it has only
+#    scanned up to the evening of 31 December, and resetting then would throw
+#    those last hours of the year away. Instead it waits until the monitor has
+#    finished the old year, then archives and starts again from 1 January.
+#    It also refuses to run twice, and refuses to run outside the New Year.
 #
-# GDELT works in UTC, so the default start of 202701010000 is midnight UTC
-# on 1 January, which is 01:00 in Oslo. Use 202612312300 if you would rather
-# the new monitor began at midnight Oslo time.
+# 2. BY HAND from the Actions tab, with Run workflow.
+#      dry-run  says what it would do and changes nothing (do this first)
+#      reset    archives, empties and sets the start date, then commits
+#    A person running it by hand is not second-guessed: none of the refusals
+#    above apply, and a second archive is numbered rather than overwritten.
+#
+# GDELT works in UTC, so the year starts at midnight UTC, which is 01:00 in
+# Oslo. To start at midnight Oslo time instead, run it by hand with
+# start_from set to 202612312300.
+#
+# TO STOP THE AUTOMATIC RESET: delete the three "schedule" lines below. The
+# Run workflow button keeps working.
 on:
+  schedule:
+    - cron: "25 1,7,13,19 1-5 1 *"   # four times a day, 1-5 January, UTC
   workflow_dispatch:
     inputs:
       mode:
@@ -21,9 +36,9 @@ on:
           - dry-run
           - reset
       start_from:
-        description: "First minute the new monitor scans, UTC, YYYYMMDDHHMM"
+        description: "First minute the new monitor scans, UTC, YYYYMMDDHHMM. Leave empty for 1 January."
         type: string
-        default: "202701010000"
+        default: ""
 
 # Same group as the monitor, so this can never run while a fetch is writing
 # data/hits.csv; whichever starts second waits for the other to finish.
@@ -51,20 +66,21 @@ jobs:
 
       - name: Reset the monitor
         env:
-          DRY_RUN: ${{ inputs.mode == 'reset' && '0' || '1' }}
+          DRY_RUN: ${{ (github.event_name == 'schedule' || inputs.mode == 'reset') && '0' || '1' }}
+          AUTO: ${{ github.event_name == 'schedule' && '1' || '0' }}
           START_FROM: ${{ inputs.start_from }}
         run: python -u scripts/reset_monitor.py
 
       - name: Rebuild dashboard data
-        if: inputs.mode == 'reset'
+        if: github.event_name == 'schedule' || inputs.mode == 'reset'
         run: python -u scripts/build_site_data.py
 
       - name: Commit and push
-        if: inputs.mode == 'reset'
+        if: github.event_name == 'schedule' || inputs.mode == 'reset'
         run: |
           git config user.name "gdelt-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/hits.csv data/ngrams_state.txt data/archive_*.csv docs/data.json
-          git diff --cached --quiet && echo "No changes to commit" || git commit -m "Reset the monitor, archive 2026 data (start ${{ inputs.start_from }})"
+          git diff --cached --quiet && echo "No changes to commit" || git commit -m "Reset the monitor and archive the old year"
           git pull --rebase origin main
           git push
