@@ -83,16 +83,38 @@ identity_phrases:
   - "toma de la facultad"
   - "toma de colegios"
   - "toma del paraninfo"
-  - "estudiantes universitarios"
-  - "estudiantes universitarias"
-  - universitarios
-  - universitarias
   - "huelga de educación"
   - "huelga de educacion"
-  # "universitarios" and "universitarias" are deliberately broad: two of the
-  # reviewed Bolivian examples ("20 arrestados en refriega policial a
-  # universitarios en Cochabamba") name no other student word, so without
-  # them those stories are missed entirely. Watch them during the trial.
+  - "marcha universitaria"
+  - "marchas universitarias"
+  - "paro universitario"
+  - "paros universitarios"
+  - "huelga universitaria"
+  - "huelgas universitarias"
+  - "toma universitaria"
+  - "tomas universitarias"
+  - "asamblea universitaria"
+  - "asambleas universitarias"
+  - "autonomía universitaria"
+  - "autonomia universitaria"
+  - "represión estudiantil"
+  - "represion estudiantil"
+  - "dirigencia estudiantil"
+  - "estudiantes detenidos"
+  - "estudiantes detenidas"
+  - "estudiantes heridos"
+  - "estudiantes reprimidos"
+  - "estudiantes agredidos"
+  - "estudiantes expulsados"
+  - "estudiantes suspendidos"
+  # REMOVED 28 Dec, after the December trial: "universitarios",
+  # "universitarias", "estudiantes universitarios" and "estudiantes
+  # universitarias". They were the only student word in 555 of the 890
+  # Spanish rows, and almost all of those were noise: a murdered student,
+  # Pedro Pascal in therapy, Louisiana seafood workers, university budget
+  # negotiations. In Spanish "universitarios" is simply how the press
+  # describes young people at university, so every crime or campus-finance
+  # story matched. The phrases above cover the real cases instead.
   # Bare "estudiantes", "universitario" and "universitaria" are NOT listed:
   # they appear in every education story and in "ciudad universitaria".
   # "toma" is NOT listed on its own: it would match "tomate", "tomar una
@@ -180,12 +202,9 @@ partner_phrases:
   - "unión de estudiantes universitarios"
   - "union de estudiantes universitarios"
   - "juventud sandinista"
-  - upoli
-  - "unan managua"
   - ceimm                                  # Centro de Estudios e Información de la
                                            # Mujer Multiétnica, now part of URACCAN
   # Colombia (added 8 Dec, from the Spanish review)
-  - fecode
   - uaiin
   - "movimiento juvenil álvaro ulcué"
   - "movimiento juvenil alvaro ulcue"
@@ -195,35 +214,32 @@ partner_phrases:
   - "asociacion colombiana de representantes"
   - "federación nacional de representantes"
   - "federacion nacional de representantes"
-  - "universidad pedagógica nacional"
-  - "universidad pedagogica nacional"
-  - "universidad de antioquia"
   # Bolivia (added 8 Dec, from the Spanish review)
-  - umsa
-  - umss
-  - upea
-  - uagrm
-  - uatf
-  - usfx
-  - unsxx
-  - uajms
-  - uabjb
-  - unibol
   - "federación universitaria local"
   - "federacion universitaria local"
   - "transformación universitaria"
   - "transformacion universitaria"
-  - "central obrera boliviana"
   # Guatemala (not a partner country; SAIH follows cases there)
-  - usac
-  - sancarlistas
+  - sancarlistas                           # means USAC students, not the institution
   - "asociación de estudiantes universitarios"
   - "asociacion de estudiantes universitarios"
-  - "universidad de san carlos"
   - "paraninfo universitario"
-  - cunoc
-  - "universidad rafael landívar"
-  - "universidad rafael landivar"
+  # REMOVED 28 Dec, after the December trial: the plain institutions. USAC,
+  # Universidad de San Carlos, CUNOC, Universidad Rafael Landívar,
+  # Universidad de Antioquia, Universidad Pedagógica Nacional, UMSA, UMSS,
+  # UPEA, UAGRM, UATF, USFX, UNSXX, UAJMS, UABJB, UNIBOL, UPOLI, UNAN
+  # Managua, FECODE and the Central Obrera Boliviana. Each is a large body
+  # mentioned in passing in all sorts of news, so naming one says nothing
+  # about students: USAC brought in port contracts and budget vetoes,
+  # Universidad de Antioquia eleven stories about an indigenous leader's
+  # murder, UMSA a piece on melting glaciers. They stay in the regions list
+  # below, so they still tell the monitor which country a story is set in;
+  # they just no longer make a story count as being about students.
+  # SAIH's actual partner organisations are all kept, however noisy: catching
+  # partner stories is the point. "Fe y Alegría" is the one to watch - it is
+  # a Bolivian partner but a huge Jesuit school network across the region, so
+  # it turns up in Venezuelan and Peruvian stories that have nothing to do
+  # with it.
   # NOT listed, because each is an ordinary word or far too short:
   # CUB (also "cub"/"cubs"), FUL, UNI, UNA, UCA, AEU and UNEN ("se unen"
   # means "they unite"). Their full names are used instead.
@@ -287,7 +303,6 @@ categories:
       - detenid
       - detenci
       - capturad
-      - "captura de"
       - aprehendid
       - aprehensi
       - arrestad
@@ -406,10 +421,6 @@ categories:
       - espionaje
       - acoso
       - asedio
-      - señalamiento
-      - senalamiento
-      - señalamientos
-      - senalamientos
       - panfleto
       - panfletos
 
@@ -474,7 +485,7 @@ categories:
       - destierro
       - "negado el ingreso"
 
-# SECOND SIGNAL: some terms are too ambiguous on their own ("suspendido" a
+# SECOND SIGNAL: some terms are too ambiguous on their own ("suspended" a
 # service, "charged" a battery, "killed" in a war story). The terms listed
 # here are only counted when one of the context words appears within
 # `distance` words of them. Every term listed must also be a term in a
@@ -791,6 +802,10 @@ skip:
     # LAist newsletter fragments ("UCLA buying more weapons") live under
     # /brief/. The full article has its own address and is still recorded.
     - "^https?://(www\\.)?laist\\.com/brief/"
+    # colombia.com's encyclopedia section: presidential biographies and
+    # potted history, not news (added 9 Dec). The (:\\d+)? allows for the
+    # addresses this site publishes with an explicit port.
+    - "^https?://(www\\.)?colombia\\.com(:\\d+)?/colombia-info/"
   # Titles matching any of these (case-insensitive) are skipped.
   title_patterns:
     - "net worth$"
@@ -827,6 +842,22 @@ skip:
     - "^workers struggles"     # "Workers Struggles: The Americas" (recurring column)
     - "^morning open thread"   # recurring Daily Kos series
     - "^[0-9]+ years since"    # anniversary essays, not new incidents
+    # Spanish (added 28 Dec, after the December trial). Two classes only:
+    # pages whose headline is just the site's name or tagline, and year-end
+    # retrospectives. Between them they were 28 rows in three weeks, and no
+    # English row is affected.
+    - "^(inicio|portada)\\b"           # "Inicio | Periódico CiudadCCS" is a home page
+    - "noticias confiables"
+    - "inform[áa]ndote con"
+    - "^s[íi]ntesis de "               # "Síntesis de Cuba", a daily wire roundup
+    - "^\\.:"                          # ".: El Sol de Margarita :."
+    - "\\ben im[áa]genes\\b"           # "2026, en imágenes: ..."
+    - "\\b(del|de) a[ñn]o\\b.*\\b20[0-9]{2}\\b|\\b20[0-9]{2}\\b.*\\bde la a a la z"
+    - "^los [0-9]+ hechos"
+    - "\\befem[ée]rides\\b"
+    - "^resumen (del|de) "
+    - "^balance (del|de) a[ñn]o"
+    - "^esta semana en la historia"
   # A title with fewer than min_title_words words AND fewer than
   # min_title_chars characters is treated as a generic page title
   # ("Albanian Daily News"). Long titles in scripts without spaces are kept.
@@ -878,10 +909,6 @@ partner_countries:
 #     an alias for Palestine (a "Palestinian protest lawsuit" is usually a
 #     US court case); "Palestine", "Gaza" and "West Bank" are. Phrases like
 #     "pro-Palestinian" and "anti-Israel" are ignored for location purposes.
-#   - Spanish aliases added 8 Dec 2026. Left out on purpose because they are
-#     ordinary words or belong to several countries: "español" (the language,
-#     in every Spanish article), "el alto", "Potosí" (also San Luis Potosí),
-#     "Sucre", "Córdoba", "Valencia", "Rosario", "San José".
 regions:
   - name: "North America"
     countries:
@@ -907,7 +934,7 @@ regions:
       - "Venezuela | venezuelan | caracas | venezolano | venezolana | maracaibo"
       - "Ecuador | ecuadorian | quito | ecuatoriano | ecuatoriana | guayaquil"
       - "Peru | peruvian | lima | perú | peruano | peruana | arequipa | cusco"
-      - "Bolivia | bolivian | la paz | boliviano | boliviana | bolivianos | cochabamba | santa cruz de la sierra | oruro | umsa | umss | upea | uagrm | rodrigo paz | chonchocoro"
+      - "Bolivia | bolivian | la paz | boliviano | boliviana | bolivianos | cochabamba | santa cruz de la sierra | oruro | umsa | umss | upea | uagrm | uatf | usfx | unsxx | uajms | uabjb | unibol | central obrera boliviana | rodrigo paz | chonchocoro"
       - "Chile | chilean | santiago | chileno | chilena | valparaíso | valparaiso"
       - "Argentina | argentine | argentinian | buenos aires | argentino | la plata"
       - "Uruguay | uruguayan | montevideo | uruguayo"
