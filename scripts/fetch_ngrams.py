@@ -333,6 +333,20 @@ class Matchers:
             if p not in self.country_region:
                 raise ValueError(f"partner country '{p}' is not listed under any region")
 
+        # Partner organisation -> the country it works in. Only used when neither
+        # the headline nor the text settles where a story is set (see locate()).
+        self.partner_home = {}
+        named = {_norm(p) for p in partner}
+        for country, names in (cfg.get("partner_home_countries") or {}).items():
+            if country not in self.country_region:
+                raise ValueError(f"partner_home_countries: '{country}' is not listed under any region")
+            for name in names:
+                if _norm(name) not in named:
+                    raise ValueError(f"partner_home_countries: '{name}' is not in partner_phrases")
+                self.partner_home[_norm(name)] = country
+        home_alt = _alternation(self.partner_home)
+        self.partner_home_re = re.compile(r"(?<!\w)(" + home_alt + r")(?!\w)") if home_alt else _NEVER
+
         alt = _alternation(self.alias_to_country.keys())
         self.country_re = re.compile(r"(?<!\w)(" + alt + r")s?(?!\w)")
 
@@ -428,7 +442,7 @@ def rank_countries(text, m):
 # of that country. Trailing segments that start with a capital letter and are
 # at most 45 characters long are ignored for location purposes.
 _SUFFIX_RE = re.compile(r"(?:\s*\|\s*|\s[-\u2013\u2014]\s)([A-Z\u00C0-\u00DE][^|\u2013\u2014]{1,44})$")
-_US_RE = re.compile(r"(?<![A-Za-z])(?:US|USA|U\.S\.)(?![A-Za-z])")
+_US_RE = re.compile(r"(?<![A-Za-z])(?:US|USA|U\.S\.)(?![A-Za-z]|\s?\$)")
 
 
 def headline_for_location(title):
@@ -439,7 +453,7 @@ def headline_for_location(title):
             t = t[: hit.start()]
         else:
             break
-    # Upper-case "US" is the country; lower-case "us" is a pronoun, and the
+    # Upper-case "US" is the country ("US$15 000" is only money); lower-case "us" is a pronoun, and the
     # matcher lowercases everything, so spot it here while case is intact.
     if _US_RE.search(t):
         t += " united states"
@@ -454,7 +468,9 @@ def locate(title, text, m):
     2. Otherwise, if the full text is available, pick the region with the
        most country mentions, but only if it has at least MIN_REGION_HITS
        and REGION_DOMINANCE times the runner-up.
-    3. Otherwise the region is "Unclear" (a wrong badge is worse than none).
+    3. Otherwise, if the headline or text names SAIH partner organisations that
+       all work in one country (partner_home_countries in the config), use it.
+    4. Otherwise the region is "Unclear" (a wrong badge is worse than none).
 
     Palestine is only ever taken from the headline (step 1), never from the
     full text: campus solidarity stories in the US or UK mention Palestine
@@ -478,6 +494,14 @@ def locate(title, text, m):
             if n >= MIN_REGION_HITS and n >= REGION_DOMINANCE * runner_up:
                 country = next(c for c, r, _ in ranked if r == region)
                 return country, region
+
+    homes = {
+        m.partner_home[_norm(hit.group(1))]
+        for hit in m.partner_home_re.finditer(f"{title} {text or ''}".lower())
+    }
+    if len(homes) == 1:
+        country = homes.pop()
+        return country, m.country_region[country]
     return "", UNCLEAR
 
 
