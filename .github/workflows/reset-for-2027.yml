@@ -1,0 +1,70 @@
+name: Reset the monitor for 2027
+
+# Run this by hand from the Actions tab, once, at the end of December.
+# It keeps every story collected so far (they move to data/archive_2026.csv)
+# and sets the monitor to start again from a clean, empty data/hits.csv.
+#
+#   dry-run  says what it would do and changes nothing (do this first)
+#   reset    archives, empties and sets the start date, then commits
+#
+# GDELT works in UTC, so the default start of 202701010000 is midnight UTC
+# on 1 January, which is 01:00 in Oslo. Use 202612312300 if you would rather
+# the new monitor began at midnight Oslo time.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run says what would happen; reset actually does it"
+        type: choice
+        default: dry-run
+        options:
+          - dry-run
+          - reset
+      start_from:
+        description: "First minute the new monitor scans, UTC, YYYYMMDDHHMM"
+        type: string
+        default: "202701010000"
+
+# Same group as the monitor, so this can never run while a fetch is writing
+# data/hits.csv; whichever starts second waits for the other to finish.
+concurrency:
+  group: gdelt-data-writer
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reset:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests PyYAML
+
+      - name: Reset the monitor
+        env:
+          DRY_RUN: ${{ inputs.mode == 'reset' && '0' || '1' }}
+          START_FROM: ${{ inputs.start_from }}
+        run: python -u scripts/reset_monitor.py
+
+      - name: Rebuild dashboard data
+        if: inputs.mode == 'reset'
+        run: python -u scripts/build_site_data.py
+
+      - name: Commit and push
+        if: inputs.mode == 'reset'
+        run: |
+          git config user.name "gdelt-monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/hits.csv data/ngrams_state.txt data/archive_*.csv docs/data.json
+          git diff --cached --quiet && echo "No changes to commit" || git commit -m "Reset the monitor, archive 2026 data (start ${{ inputs.start_from }})"
+          git pull --rebase origin main
+          git push
